@@ -1,4 +1,5 @@
 import { DEFAULT_SITE_SETTINGS } from '@/lib/constants'
+import { normalizeSocialSettings } from '@/lib/social'
 import { isSupabaseConfigured, requireSupabase } from '@/lib/supabase'
 import type { SiteSettingsMap } from '@/types/database'
 
@@ -11,7 +12,9 @@ export function mergeSiteSettings(
   const merged: SiteSettingsMap = {
     general: { ...DEFAULT_SITE_SETTINGS.general },
     branding: { ...DEFAULT_SITE_SETTINGS.branding },
-    social: { ...DEFAULT_SITE_SETTINGS.social },
+    social: {
+      links: DEFAULT_SITE_SETTINGS.social.links.map((item) => ({ ...item })),
+    },
     seo: { ...DEFAULT_SITE_SETTINGS.seo },
     homepage: { ...DEFAULT_SITE_SETTINGS.homepage },
     footer: { ...DEFAULT_SITE_SETTINGS.footer },
@@ -19,8 +22,12 @@ export function mergeSiteSettings(
 
   for (const row of rows) {
     if (row.key in merged && row.value && typeof row.value === 'object') {
-      const key = row.key as keyof SiteSettingsMap
-      merged[key] = { ...merged[key], ...row.value } as never
+      if (row.key === 'social') {
+        merged.social = normalizeSocialSettings(row.value)
+      } else {
+        const key = row.key as keyof SiteSettingsMap
+        merged[key] = { ...merged[key], ...row.value } as never
+      }
     }
   }
 

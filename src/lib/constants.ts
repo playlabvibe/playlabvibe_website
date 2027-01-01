@@ -31,11 +31,11 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsMap = {
     darkLogoUrl: DARK_LOGO_PATH,
   },
   social: {
-    github: 'https://github.com',
-    x: 'https://x.com',
-    linkedin: 'https://linkedin.com',
-    instagram: '',
-    youtube: '',
+    links: [
+      { id: 'github', label: 'GitHub', url: 'https://github.com', icon: 'github' },
+      { id: 'x', label: 'X', url: 'https://x.com', icon: 'x' },
+      { id: 'linkedin', label: 'LinkedIn', url: 'https://linkedin.com', icon: 'linkedin' },
+    ],
   },
   seo: {
     defaultTitle: 'PlayLab Vibe — Building Digital Ideas Into Reality',

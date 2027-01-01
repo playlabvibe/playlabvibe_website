@@ -6,54 +6,10 @@
 import { Link } from 'react-router-dom'
 import { Mail, MapPin } from 'lucide-react'
 import { BrandLogo } from '@/components/common/BrandLogo'
+import { SocialIcon } from '@/components/common/SocialIcon'
 import { useSiteSettings } from '@/contexts/SiteSettingsContext'
+import { getSocialPlatformMeta } from '@/lib/social'
 import { sanitizeUrl } from '@/lib/utils'
-
-type SocialPlatform = 'github' | 'x' | 'linkedin' | 'instagram' | 'youtube'
-
-function SocialIcon({ platform, size = 15 }: { platform: SocialPlatform; size?: number }) {
-  const common = { width: size, height: size, viewBox: '0 0 24 24', fill: 'currentColor', 'aria-hidden': true as const }
-  switch (platform) {
-    case 'x':
-      return (
-        <svg {...common}>
-          <path d="M4 3h3.6l4 5.4L16.1 3H19l-6 7.1L19.5 21h-3.6l-4.3-5.8L6.2 21H3.3l6.4-7.5L4 3z" />
-        </svg>
-      )
-    case 'youtube':
-      return (
-        <svg {...common}>
-          <path d="M21.6 7.6c-.2-1-1-1.8-2-2C17.9 5.2 12 5.2 12 5.2s-5.9 0-7.6.4c-1 .2-1.8 1-2 2C2 9.3 2 12 2 12s0 2.7.4 4.4c.2 1 1 1.8 2 2 1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4c1-.2 1.8-1 2-2 .4-1.7.4-4.4.4-4.4s0-2.7-.4-4.4zM10 15.5v-7l6 3.5-6 3.5z" />
-        </svg>
-      )
-    case 'instagram':
-      return (
-        <svg {...common}>
-          <path d="M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3H8zm4 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.4 6a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2z" />
-        </svg>
-      )
-    case 'linkedin':
-      return (
-        <svg {...common}>
-          <path d="M5 3.5A1.8 1.8 0 1 0 5 7a1.8 1.8 0 0 0 0-3.5zM3.4 9h3.2v11.5H3.4V9zM9.7 9h3.1v1.6h.05c.43-.8 1.5-1.65 3.05-1.65 3.27 0 3.87 2.15 3.87 4.95v6.6h-3.2v-5.85c0-1.4-.02-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1v5.95H9.7V9z" />
-        </svg>
-      )
-    case 'github':
-      return (
-        <svg {...common}>
-          <path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.3-3.4-1.3-.5-1.1-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.7.4-1.1.6-1.4-2.3-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.5-1.3.1-2.6 0 0 .9-.3 2.7 1a9.5 9.5 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .6 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2z" />
-        </svg>
-      )
-  }
-}
-
-const SOCIAL_LABELS: Record<SocialPlatform, string> = {
-  github: 'GitHub',
-  x: 'X',
-  linkedin: 'LinkedIn',
-  instagram: 'Instagram',
-  youtube: 'YouTube',
-}
 
 const FOOTER_COLUMNS = [
   {
@@ -78,9 +34,13 @@ const FOOTER_COLUMNS = [
 export function Footer() {
   const { settings } = useSiteSettings()
 
-  const socials = (['github', 'x', 'linkedin', 'instagram', 'youtube'] as SocialPlatform[])
-    .map((platform) => ({ platform, url: sanitizeUrl(settings.social[platform]) }))
-    .filter((item): item is { platform: SocialPlatform; url: string } => Boolean(item.url))
+  const socials = (settings.social?.links ?? [])
+    .map((item) => ({
+      ...item,
+      safeUrl: sanitizeUrl(item.url),
+      displayLabel: item.label.trim() || getSocialPlatformMeta(item.icon).label,
+    }))
+    .filter((item): item is typeof item & { safeUrl: string } => Boolean(item.safeUrl))
 
   return (
     <footer className="w-full border-t border-[var(--border-primary)] bg-[var(--bg-primary)]">
@@ -128,19 +88,23 @@ export function Footer() {
           </div>
 
           {socials.length > 0 && (
-            <div className="mt-5 flex gap-2.5">
-              {socials.map((s) => (
-                <a
-                  key={s.platform}
-                  href={s.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={SOCIAL_LABELS[s.platform]}
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border-primary)] bg-[var(--bg-secondary)] text-[var(--text-primary)] transition-colors hover:border-[var(--color-primary)]/60 hover:text-[var(--color-primary)]"
-                >
-                  <SocialIcon platform={s.platform} />
-                </a>
-              ))}
+            <div className="mt-5 flex flex-wrap gap-2.5">
+              {socials.map((s) => {
+                const isMailto = s.safeUrl.startsWith('mailto:')
+                return (
+                  <a
+                    key={s.id}
+                    href={s.safeUrl}
+                    target={isMailto ? undefined : '_blank'}
+                    rel={isMailto ? undefined : 'noopener noreferrer'}
+                    aria-label={s.displayLabel}
+                    title={s.displayLabel}
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border-primary)] bg-[var(--bg-secondary)] text-[var(--text-primary)] transition-colors hover:border-[var(--color-primary)]/60 hover:text-[var(--color-primary)]"
+                  >
+                    <SocialIcon icon={s.icon} />
+                  </a>
+                )
+              })}
             </div>
           )}
 

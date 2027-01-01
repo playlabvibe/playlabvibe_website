@@ -126,12 +126,34 @@ export interface BrandingSettings {
   darkLogoUrl: string
 }
 
+export type SocialPlatformIcon =
+  | 'github'
+  | 'x'
+  | 'linkedin'
+  | 'instagram'
+  | 'youtube'
+  | 'facebook'
+  | 'tiktok'
+  | 'discord'
+  | 'telegram'
+  | 'threads'
+  | 'dribbble'
+  | 'behance'
+  | 'twitch'
+  | 'whatsapp'
+  | 'email'
+  | 'globe'
+  | 'link'
+
+export interface SocialLinkItem {
+  id: string
+  label: string
+  url: string
+  icon: SocialPlatformIcon
+}
+
 export interface SocialSettings {
-  github: string
-  x: string
-  linkedin: string
-  instagram: string
-  youtube: string
+  links: SocialLinkItem[]
 }
 
 export interface SeoSettings {
