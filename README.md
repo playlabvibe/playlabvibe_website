@@ -153,3 +153,5 @@ Other scripts:
    - `VITE_SITE_URL` (your production URL)
 5. Deploy. `vercel.json` is pre-configured with SPA route fallback so deep links like `/projects/vibeboard-canvas`, `/blog/...`, and `/admin` work on direct load and refresh, plus security and asset cache headers.
 6. Update Supabase **Authentication → URL Configuration** with your deployed Vercel/custom domain.
+
+done
