@@ -1,0 +1,403 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  /* Brand */
+  --color-primary: #00E5A0;
+  --color-primary-hover: #00C98B;
+
+  /* Light Theme */
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F5F5F5;
+  --bg-card: #FFFFFF;
+
+  --text-primary: #111111;
+  --text-secondary: #737373;
+  --text-muted: #A3A3A3;
+
+  --border-primary: #E5E5E5;
+  --border-secondary: #D4D4D4;
+
+  /* Pattern */
+  --pattern-color: rgba(0, 0, 0, 0.07);
+
+  /* Semantic surfaces */
+  --color-primary-ink: #041A12;
+  --color-danger: #DC2626;
+  --color-warning: #D97706;
+  --color-success: #059669;
+  --ring-color: rgba(0, 229, 160, 0.45);
+  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="dark"] {
+  --bg-primary: #000000;
+  --bg-secondary: #0A0A0A;
+  --bg-card: #111111;
+
+  --text-primary: #FFFFFF;
+  --text-secondary: #A3A3A3;
+  --text-muted: #737373;
+
+  --border-primary: #262626;
+  --border-secondary: #333333;
+
+  --pattern-color: rgba(255, 255, 255, 0.08);
+
+  --color-primary-ink: #000000;
+  --color-danger: #F87171;
+  --color-warning: #FBBF24;
+  --color-success: #00E5A0;
+  --ring-color: rgba(0, 229, 160, 0.4);
+  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 32px rgba(0, 0, 0, 0.45);
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: clip;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  code, pre, kbd, samp {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: rgba(0, 229, 160, 0.28);
+    color: var(--text-primary);
+  }
+}
+
+/* Reusable Background Patterns */
+.grid-pattern {
+  background-image:
+    linear-gradient(var(--pattern-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--pattern-color) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.dot-pattern {
+  background-image: radial-gradient(
+    var(--pattern-color) 1px,
+    transparent 1px
+  );
+  background-size: 20px 20px;
+}
+
+.diagonal-pattern {
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--pattern-color) 0px,
+    var(--pattern-color) 1px,
+    transparent 1px,
+    transparent 12px
+  );
+}
+
+/* Subtle surface utilities */
+.surface-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-primary);
+}
+
+.surface-muted {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+}
+
+/* Magic UI-inspired BorderBeam animation */
+@keyframes border-beam-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-border-beam {
+  animation: border-beam-spin var(--beam-duration, 8s) linear infinite;
+}
+
+/* Typography / Article / Tiptap prose styling */
+.playlab-prose {
+  color: var(--text-primary);
+  line-height: 1.75;
+  font-size: 1.035rem;
+}
+
+.playlab-prose h1,
+.playlab-prose h2,
+.playlab-prose h3,
+.playlab-prose h4 {
+  color: var(--text-primary);
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  scroll-margin-top: 6rem;
+}
+
+.playlab-prose h2 {
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.6rem;
+  font-weight: 700;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.playlab-prose h3 {
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.playlab-prose p {
+  color: var(--text-secondary);
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+.playlab-prose strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.playlab-prose a {
+  color: var(--color-primary-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+[data-theme="dark"] .playlab-prose a {
+  color: var(--color-primary);
+}
+
+.playlab-prose blockquote {
+  border-left: 3px solid var(--color-primary);
+  background-color: var(--bg-secondary);
+  padding: 0.85rem 1.25rem;
+  margin: 1.5rem 0;
+  border-radius: 0 0.5rem 0.5rem 0;
+  color: var(--text-primary);
+  font-style: normal;
+}
+
+.playlab-prose blockquote p {
+  margin: 0.25rem 0;
+  color: var(--text-primary);
+}
+
+.playlab-prose ul,
+.playlab-prose ol {
+  color: var(--text-secondary);
+  padding-left: 1.5rem;
+}
+
+.playlab-prose li::marker {
+  color: var(--color-primary-hover);
+}
+
+[data-theme="dark"] .playlab-prose li::marker {
+  color: var(--color-primary);
+}
+
+.playlab-prose code:not(pre code) {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  color: var(--text-primary);
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.3rem;
+  font-size: 0.875em;
+  font-weight: 500;
+}
+
+.playlab-prose code:not(pre code)::before,
+.playlab-prose code:not(pre code)::after {
+  content: none;
+}
+
+.playlab-prose pre {
+  background-color: #0A0A0A;
+  color: #E5E5E5;
+  border: 1px solid var(--border-primary);
+  border-radius: 0.75rem;
+  padding: 1.15rem 1.25rem;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  margin: 1.5rem 0;
+}
+
+.playlab-prose pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.playlab-prose img {
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-primary);
+  margin: 1.5rem auto;
+  max-width: 100%;
+  height: auto;
+}
+
+.playlab-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.9rem;
+  border: 1px solid var(--border-primary);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.playlab-prose th {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  font-weight: 600;
+  text-align: left;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--border-primary);
+}
+
+.playlab-prose td {
+  color: var(--text-secondary);
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--border-primary);
+  vertical-align: top;
+}
+
+.playlab-prose hr {
+  border-color: var(--border-primary);
+  margin: 2rem 0;
+}
+
+/* Syntax highlighting tokens (highlight.js / lowlight) */
+.hljs-comment,
+.hljs-quote {
+  color: #737373;
+  font-style: italic;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-subst {
+  color: #00E5A0;
+  font-weight: 500;
+}
+
+.hljs-string,
+.hljs-doctag,
+.hljs-regexp {
+  color: #7DD3FC;
+}
+
+.hljs-number,
+.hljs-literal,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag .hljs-attr {
+  color: #FCD34D;
+}
+
+.hljs-title,
+.hljs-section,
+.hljs-selector-id,
+.hljs-function {
+  color: #F8FAFC;
+  font-weight: 600;
+}
+
+.hljs-type,
+.hljs-class .hljs-title,
+.hljs-built_in {
+  color: #C4B5FD;
+}
+
+.hljs-attr,
+.hljs-attribute,
+.hljs-property {
+  color: #A7F3D0;
+}
+
+.hljs-meta,
+.hljs-symbol,
+.hljs-bullet {
+  color: #FDA4AF;
+}
+
+/* Tiptap editor placeholder & selection */
+.tiptap {
+  outline: none;
+  min-height: 420px;
+}
+
+.tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--text-muted);
+  pointer-events: none;
+  height: 0;
+}
+
+.tiptap .selectedCell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 229, 160, 0.14);
+  pointer-events: none;
+}
+
+.tiptap td,
+.tiptap th {
+  position: relative;
+}
+
+.tiptap .tableWrapper {
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
